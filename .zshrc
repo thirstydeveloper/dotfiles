@@ -9,4 +9,4 @@ done
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-eval "$(mise activate zsh)"
+command -v mise >/dev/null && eval "$(mise activate zsh)"

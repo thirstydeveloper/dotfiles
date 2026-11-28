@@ -13,12 +13,21 @@ setupHomeDirectory() {
     echo "# Host-specific shell settings here" >> "${HOME}/etc/shellrc.d/999-host.sh"
   fi
 
-  if [ ! -f "${HOME}/.ssh/id_rsa" ]; then
+  # Codespaces authenticates git with its own token; no key needed there
+  if [ -z "${CODESPACES:-}" ] && [ ! -f "${HOME}/.ssh/id_rsa" ]; then
     mkdir -p "${HOME}/.ssh"
     ssh-keygen -b 2048 -t rsa -f "${HOME}/.ssh/id_rsa" -q -N ""
     echo "New ssh key created at ${HOME}/.ssh/id_rsa"
     echo "Be sure to register it with whatever services are needed"
     echo
+  fi
+}
+
+installCodespacesPackages() {
+  [ -n "${CODESPACES:-}" ] || return 0
+  # fzf.vim needs the fzf binary
+  if ! command -v fzf >/dev/null && command -v apt-get >/dev/null; then
+    sudo apt-get update -qq && sudo apt-get install -y -qq fzf
   fi
 }
 
@@ -31,6 +40,7 @@ updateVim() {
 }
 
 setupHomeDirectory
+installCodespacesPackages
 updateVim
 
 echo "Bootstrap complete. Open a new terminal (or run 'source ~/.zprofile') to apply changes."
