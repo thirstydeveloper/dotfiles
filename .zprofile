@@ -1,6 +1,4 @@
 # .zprofile
-
-# Get the aliases and functions
-if [ -f ~/.zshrc ]; then
-  . ~/.zshrc
-fi
+#
+# Login shells only. zsh reads ~/.zshrc on its own for interactive shells,
+# so do not source it here.
