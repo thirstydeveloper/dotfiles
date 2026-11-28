@@ -93,6 +93,5 @@ case $OSTYPE in
     ;;
 esac
 
-# Use gitignore.io to generate .gitignore files
-git config --global alias.ignore '!gi() { curl -L -s https://www.gitignore.io/api/$@ ;}; gi'
+# Use gitignore.io to generate .gitignore files (alias.ignore lives in ~/.gitconfig)
 alias gi="git ignore"
