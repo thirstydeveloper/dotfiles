@@ -23,8 +23,11 @@ setupHomeDirectory() {
 }
 
 updateVim() {
-  yadm submodule update --init --recursive
-  vim +PluginInstall +qall
+  if [ ! -f "${HOME}/.vim/autoload/plug.vim" ]; then
+    curl -fsSLo "${HOME}/.vim/autoload/plug.vim" --create-dirs \
+      https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+  fi
+  vim +PlugInstall +qall
 }
 
 setupHomeDirectory

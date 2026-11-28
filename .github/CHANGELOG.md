@@ -16,9 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 * **BREAKING:** Manage dotfiles with [yadm](https://yadm.io); `$HOME` is now the work tree
-* Move bootstrap.sh to .config/yadm/bootstrap; drop rsync install and prompt, add Vundle submodule init
+* Move bootstrap.sh to .config/yadm/bootstrap; drop rsync install and prompt
 * Move README.md and CHANGELOG.md to .github/
 * `cddot` alias now points to ~/.config/yadm
+* Replace Vundle with [vim-plug](https://github.com/junegunn/vim-plug); plugins now install to ~/.vim/plugged and the Vundle submodule is gone
 * Support both zsh and bash
 
 ## [1.2.0] - 2019-11-17
