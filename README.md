@@ -1,5 +1,0 @@
-# Prerequisites
-
-## Packages
-
-* vim

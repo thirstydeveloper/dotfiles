@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+#
+# yadm bootstrap: runs after `yadm clone` (prompted, or with --bootstrap),
+# or any time via `yadm bootstrap`. Safe to re-run.
+
+set -eu
+
+setupHomeDirectory() {
+  mkdir -p "${HOME}"/{bin,code,etc,notes,tmp}
+  mkdir -p "${HOME}/etc/shellrc.d"
+
+  if [ ! -f "${HOME}/etc/shellrc.d/999-host.sh" ]; then
+    echo "# Host-specific shell settings here" >> "${HOME}/etc/shellrc.d/999-host.sh"
+  fi
+
+  if [ ! -f "${HOME}/.ssh/id_rsa" ]; then
+    mkdir -p "${HOME}/.ssh"
+    ssh-keygen -b 2048 -t rsa -f "${HOME}/.ssh/id_rsa" -q -N ""
+    echo "New ssh key created at ${HOME}/.ssh/id_rsa"
+    echo "Be sure to register it with whatever services are needed"
+    echo
+  fi
+}
+
+updateVim() {
+  yadm submodule update --init --recursive
+  vim +PluginInstall +qall
+}
+
+setupHomeDirectory
+updateVim
+
+echo "Bootstrap complete. Open a new terminal (or run 'source ~/.zprofile') to apply changes."
