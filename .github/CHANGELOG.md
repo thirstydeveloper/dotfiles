@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 * `y` alias for `yadm`
+* terragrunt aliases (`tgi`, `tgp`, `tga`, `tgfu`, `tgra*`, ...) in etc/shellrc.d/940-user-terragrunt.sh
 * mise activation in .zshrc
 * gitignore.io `ignore` alias to .gitconfig (previously only in the installed copy)
 
