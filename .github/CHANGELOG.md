@@ -7,8 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+* `y` alias for `yadm`
+* mise activation in .zshrc
+* gitignore.io `ignore` alias to .gitconfig (previously only in the installed copy)
+
 ### Changed
 
+* **BREAKING:** Manage dotfiles with [yadm](https://yadm.io); `$HOME` is now the work tree
+* Move bootstrap.sh to .config/yadm/bootstrap; drop rsync install and prompt, add Vundle submodule init
+* Move README.md and CHANGELOG.md to .github/
+* `cddot` alias now points to ~/.config/yadm
 * Support both zsh and bash
 
 ## [1.2.0] - 2019-11-17

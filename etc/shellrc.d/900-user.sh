@@ -29,4 +29,5 @@ else
   alias reload='source ${HOME}/.bashrc'
 fi
 
-alias cddot='cd ${HOME}/dotfiles'
+alias cddot='cd ${HOME}/.config/yadm'
+alias y='yadm'

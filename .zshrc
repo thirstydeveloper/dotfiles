@@ -13,3 +13,5 @@ for shellrc in $(find ${HOME}/etc/shellrc.d/ -name "*.sh" -type f | sort); do
 done
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+eval "$(mise activate zsh)"
