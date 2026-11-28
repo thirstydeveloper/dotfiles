@@ -20,7 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Move README.md and CHANGELOG.md to .github/
 * `cddot` alias now points to ~/.config/yadm
 * Replace Vundle with [vim-plug](https://github.com/junegunn/vim-plug); plugins now install to ~/.vim/plugged and the Vundle submodule is gone
+* Replace `fugitive#head` with `FugitiveHead` in the lightline config
 * Support both zsh and bash
+
+### Removed
+
+* syntastic vim plugin (ALE already covers linting)
 
 ## [1.2.0] - 2019-11-17
 

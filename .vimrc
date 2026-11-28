@@ -11,7 +11,6 @@ endif
 call plug#begin('~/.vim/plugged')
 
 Plug 'scrooloose/nerdtree'
-Plug 'scrooloose/syntastic'
 Plug 'tpope/vim-surround'
 Plug 'ntpeters/vim-better-whitespace'
 Plug 'airblade/vim-gitgutter'
@@ -112,13 +111,6 @@ cmap wi! %!sudo tee > /dev/null %
 " Turn off search highlight
 nnoremap <leader>a :noh<CR>
 
-" Syntastic
-
-let g:syntastic_mode_map = {
-\ "mode": "active",
-\ "active_filetypes": ["c", "cpp", "java", "javascript", "python", "ruby"],
-\ "passive_filetypes": [] }
-
 " NERDTree
 
 "" Open NERDTree if no files were specified when vim was executed
@@ -148,7 +140,7 @@ let g:lightline = {
   \     ]
   \   },
   \   'component_function': {
-  \     'gitbranch': 'fugitive#head',
+  \     'gitbranch': 'FugitiveHead',
   \   }
   \ }
 
