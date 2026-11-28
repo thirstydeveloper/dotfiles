@@ -1,28 +1,30 @@
 set nocompatible
-filetype off
 
-" set the runtime path to include Vundle and initialize
-set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
+" Install vim-plug if it's missing, then install plugins on first launch
+if empty(glob('~/.vim/autoload/plug.vim'))
+  silent !curl -fsSLo ~/.vim/autoload/plug.vim --create-dirs
+    \ https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
 
-" let Vundle manage Vundle, required
-Plugin 'VundleVim/Vundle.vim'
-Plugin 'scrooloose/nerdtree'
-Plugin 'scrooloose/syntastic'
-Plugin 'tpope/vim-surround'
-Plugin 'ntpeters/vim-better-whitespace.git'
-Plugin 'airblade/vim-gitgutter'
-Plugin 'itchyny/lightline.vim'
-Plugin 'airblade/vim-rooter'
-Plugin 'dense-analysis/ale'
-Plugin 'junegunn/fzf.vim'
-Plugin 'editorconfig/editorconfig-vim'
-Plugin 'tpope/vim-fugitive'
-Plugin 'fatih/vim-go'
-Plugin 'rishi-opensource/vim-claude-code'
+" plug#end() also runs `filetype plugin indent on` and `syntax enable`
+call plug#begin('~/.vim/plugged')
 
-call vundle#end()
-filetype plugin indent on
+Plug 'scrooloose/nerdtree'
+Plug 'scrooloose/syntastic'
+Plug 'tpope/vim-surround'
+Plug 'ntpeters/vim-better-whitespace'
+Plug 'airblade/vim-gitgutter'
+Plug 'itchyny/lightline.vim'
+Plug 'airblade/vim-rooter'
+Plug 'dense-analysis/ale'
+Plug 'junegunn/fzf.vim'
+Plug 'editorconfig/editorconfig-vim'
+Plug 'tpope/vim-fugitive'
+Plug 'fatih/vim-go'
+Plug 'rishi-opensource/vim-claude-code'
+
+call plug#end()
 
 " General
 

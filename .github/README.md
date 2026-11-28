@@ -10,8 +10,8 @@ yadm clone git@github.com:thirstydeveloper/dotfiles --bootstrap
 ```
 
 The bootstrap script (`~/.config/yadm/bootstrap`) creates `~/{bin,code,etc,notes,tmp}`,
-seeds `~/etc/shellrc.d/999-host.sh`, generates an ssh key if missing, initializes
-the Vundle submodule and installs vim plugins. Re-run it any time with `yadm bootstrap`.
+seeds `~/etc/shellrc.d/999-host.sh`, generates an ssh key if missing, and
+installs vim-plug and vim plugins. Re-run it any time with `yadm bootstrap`.
 
 ## Usage
 
