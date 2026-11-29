@@ -5,28 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## 2.0.0 (2026-11-29)
 
-### Added
+### BREAKING CHANGE
 
-* `y` alias for `yadm`
-* terragrunt aliases (`tgi`, `tgp`, `tga`, `tgfu`, `tgra*`, ...) in etc/shellrc.d/940-user-terragrunt.sh
-* mise activation in .zshrc
-* gitignore.io `ignore` alias to .gitconfig (previously only in the installed copy)
+- install with `yadm clone <remote> --bootstrap`
+instead of running bootstrap.sh.
 
-### Changed
+### Feat
 
-* **BREAKING:** Manage dotfiles with [yadm](https://yadm.io); `$HOME` is now the work tree
-* Move bootstrap.sh to .config/yadm/bootstrap; drop rsync install and prompt
-* Move README.md and CHANGELOG.md to .github/
-* `cddot` alias now points to ~/.config/yadm
-* Replace Vundle with [vim-plug](https://github.com/junegunn/vim-plug); plugins now install to ~/.vim/plugged and the Vundle submodule is gone
-* Replace `fugitive#head` with `FugitiveHead` in the lightline config
-* Support both zsh and bash
+- default new repos to main branch
+- terragrunt aliases
+- add gpf alias
+- support GitHub Codespaces dotfiles install
+- convert dotfiles to yadm
+- support both zsh and bash
+- add vim-go
 
-### Removed
+### Fix
 
-* syntastic vim plugin (ALE already covers linting)
+- install tmux on codespaces
+- install vim for codespaces
+- **zsh**: stop double-sourcing config and writing gitconfig on startup
+- ps1 not sets
+- add brew shellenv
+- cdgit
+- cdgr, pdgr
+- gitconfig core.editor vim location
 
 ## [1.2.0] - 2019-11-17
 
