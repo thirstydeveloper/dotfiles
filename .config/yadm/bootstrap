@@ -27,9 +27,10 @@ installCodespacesPackages() {
   [ -n "${CODESPACES:-}" ] || return 0
   command -v apt-get >/dev/null || return 0
 
-  # vim isn't in the default image; fzf.vim needs the fzf binary
+  # vim and tmux aren't in the default image; fzf.vim needs the fzf binary
   local pkgs=()
   command -v vim >/dev/null || pkgs+=(vim)
+  command -v tmux >/dev/null || pkgs+=(tmux)
   command -v fzf >/dev/null || pkgs+=(fzf)
 
   if [ "${#pkgs[@]}" -gt 0 ]; then
