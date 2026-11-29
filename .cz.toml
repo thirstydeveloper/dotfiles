@@ -1,0 +1,10 @@
+[tool.commitizen]
+name = "cz_conventional_commits"
+# Versions come from git tags (no version file); tags have no "v" prefix.
+version_provider = "scm"
+version_scheme = "semver2"
+tag_format = "$version"
+annotated_tag = true
+changelog_file = ".github/CHANGELOG.md"
+changelog_incremental = true
+update_changelog_on_bump = true

@@ -1,0 +1,54 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # Pushes made with GITHUB_TOKEN don't trigger workflows, but guard anyway.
+    if: ${{ !startsWith(github.event.head_commit.message, 'bump:') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install commitizen==4.20.1
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Bump version and update changelog
+        id: bump
+        run: |
+          before="$(cz version --project)"
+          # 3 = no commits since last tag, 21 = no releasable (feat/fix/breaking) commits
+          cz --no-raise 3,21 bump --yes --changelog-to-stdout --git-output-to-stderr > "$RUNNER_TEMP/notes.md"
+          after="$(cz version --project)"
+          if [ "$before" = "$after" ]; then
+            echo "Nothing to release"
+            echo "released=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Released $after"
+            echo "released=true" >> "$GITHUB_OUTPUT"
+            echo "version=$after" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Push bump commit and tag
+        if: steps.bump.outputs.released == 'true'
+        run: git push --atomic origin HEAD:main "refs/tags/${{ steps.bump.outputs.version }}"
+      - name: Create GitHub release
+        if: steps.bump.outputs.released == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: gh release create "$VERSION" --title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
