@@ -25,13 +25,24 @@ setupHomeDirectory() {
 
 installCodespacesPackages() {
   [ -n "${CODESPACES:-}" ] || return 0
-  # fzf.vim needs the fzf binary
-  if ! command -v fzf >/dev/null && command -v apt-get >/dev/null; then
-    sudo apt-get update -qq && sudo apt-get install -y -qq fzf
+  command -v apt-get >/dev/null || return 0
+
+  # vim isn't in the default image; fzf.vim needs the fzf binary
+  local pkgs=()
+  command -v vim >/dev/null || pkgs+=(vim)
+  command -v fzf >/dev/null || pkgs+=(fzf)
+
+  if [ "${#pkgs[@]}" -gt 0 ]; then
+    sudo apt-get update -qq && sudo apt-get install -y -qq "${pkgs[@]}"
   fi
 }
 
 updateVim() {
+  if ! command -v vim >/dev/null; then
+    echo "vim not found; skipping plugin install"
+    return 0
+  fi
+
   if [ ! -f "${HOME}/.vim/autoload/plug.vim" ]; then
     curl -fsSLo "${HOME}/.vim/autoload/plug.vim" --create-dirs \
       https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
